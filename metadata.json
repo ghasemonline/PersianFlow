@@ -1,0 +1,6 @@
+{
+  "name": "PersianFlow — افزونه بهبود نمایش فارسی در ابزارهای هوش مصنوعی",
+  "description": "Cross-browser Manifest V3 extension (Chrome & Firefox) enhancing Persian RTL/BiDi typography, Vazirmatn fonts, input handling, and code/math preservation across AI chat interfaces, with installable packages, live sandbox, and browser test report.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

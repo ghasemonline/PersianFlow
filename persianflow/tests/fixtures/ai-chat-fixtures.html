@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PersianFlow Test Fixtures</title>
+</head>
+<body>
+  <main>
+    <article data-message-author-role="user">
+      <div class="whitespace-pre-wrap" id="user-fa">لطفاً دستور نصب و مثال TypeScript را توضیح بده.</div>
+    </article>
+
+    <article data-message-author-role="assistant">
+      <div class="markdown">
+        <p id="fa-mixed-para">برای اجرای دستور <code>npm install</code> از ترمینال استفاده کنید (نسخه v2.4.1).</p>
+        <p id="en-para">You can also run the test suite with Node.js built-in runner.</p>
+        <p id="url-para">https://aistudio.google.com/docs</p>
+        <p id="email-para">contact@persianflow.local</p>
+        <ul id="fa-list">
+          <li>مورد اول: پشتیبانی کامل از فارسی</li>
+          <li>مورد دوم: حفظ ترتیب اعداد مثل ۱۴۰۵/۱۰/۱۱ و 2027/01/01</li>
+        </ul>
+        <table id="fa-table">
+          <thead>
+            <tr><th>ویژگی</th><th>وضعیت</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>راست‌به‌چپ هوشمند</td><td>فعال</td></tr>
+            <tr><td>کدهای برنامه‌نویسی</td><td>LTR</td></tr>
+          </tbody>
+        </table>
+        <pre><code class="language-ts">const greet = (name: string) =&gt; `Hello ${name}`;</code></pre>
+        <div class="katex">E = mc^2</div>
+      </div>
+    </article>
+
+    <ms-chat-turn>
+      <div class="model-prompt-container">
+        <ms-cmark-node>
+          <p id="aistudio-fa">پاسخ نمونه در محیط Google AI Studio با فونت Vazirmatn.</p>
+        </ms-cmark-node>
+      </div>
+    </ms-chat-turn>
+
+    <div class="ds-markdown">
+      <p id="deepseek-fa">پاسخ نمونه در محیط DeepSeek بدون پرش در زمان Streaming.</p>
+    </div>
+
+    <textarea id="prompt-textarea" aria-label="Prompt"></textarea>
+    <div id="contenteditable-input" contenteditable="true"></div>
+  </main>
+</body>
+</html>

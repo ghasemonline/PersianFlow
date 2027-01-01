@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تنظیمات پیشرفته — PersianFlow</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="opt-layout">
+    <aside class="opt-sidebar">
+      <div class="opt-brand">
+        <img src="../assets/icons/icon-32.png" alt="PersianFlow" width="26" height="26" />
+        <span>PersianFlow</span>
+      </div>
+      <nav class="opt-nav" id="navMenu">
+        <button type="button" data-tab="general" class="active">تنظیمات عمومی</button>
+        <button type="button" data-tab="typography">فونت و تایپوگرافی</button>
+        <button type="button" data-tab="direction">موتور RTL / LTR</button>
+        <button type="button" data-tab="websites">مدیریت سایت‌ها</button>
+        <button type="button" data-tab="exceptions">استثناها و CSS</button>
+        <button type="button" data-tab="custom-fonts">فونت‌های محلی</button>
+        <button type="button" data-tab="backup">پشتیبان‌گیری</button>
+        <button type="button" data-tab="about">درباره و مجوزها</button>
+      </nav>
+    </aside>
+
+    <main class="opt-main">
+      <header class="opt-header">
+        <h1 id="pageTitle">تنظیمات عمومی</h1>
+        <span class="opt-status" id="statusMessage">آماده</span>
+      </header>
+
+      <section class="opt-panel active" data-panel="general">
+        <div class="opt-row">
+          <div>
+            <strong>فعال بودن PersianFlow</strong>
+            <p>در صورت غیرفعال شدن، تمام استایل‌ها و تغییرات جهت بدون رفرش صفحه برداشته می‌شوند.</p>
+          </div>
+          <input type="checkbox" id="optEnabled" />
+        </div>
+        <div class="opt-row">
+          <div>
+            <strong>اصلاح پاسخ‌های هوش مصنوعی</strong>
+            <p>اعمال هوشمند جهت روی پاراگراف‌ها، تیترها، لیست‌ها و جدول‌ها.</p>
+          </div>
+          <input type="checkbox" id="optResponseEnhancement" />
+        </div>
+        <div class="opt-row">
+          <div>
+            <strong>اصلاح کادر ورودی</strong>
+            <p>تشخیص زنده جهت در textarea، input و contenteditable بدون تغییر متن یا مکان‌نما.</p>
+          </div>
+          <input type="checkbox" id="optInputEnhancement" />
+        </div>
+      </section>
+
+      <section class="opt-panel" data-panel="typography">
+        <div class="opt-grid">
+          <label class="opt-field">
+            <span>خانواده فونت پیش‌فرض</span>
+            <select id="optDefaultFont">
+              <option value="Vazirmatn">Vazirmatn (بسته‌بندی‌شده · OFL)</option>
+              <option value="Vazirmatn FD">Vazirmatn FD (ارقام فارسی · OFL)</option>
+              <option value="Sahel">Sahel (نیاز به نصب روی سیستم)</option>
+              <option value="Shabnam">Shabnam (نیاز به نصب روی سیستم)</option>
+              <option value="Tahoma">Tahoma</option>
+              <option value="Arial">Arial</option>
+              <option value="System Default">پیش‌فرض سیستم</option>
+              <option value="Custom Local Font">فونت محلی سفارشی</option>
+            </select>
+          </label>
+          <label class="opt-field">
+            <span>وزن فونت</span>
+            <select id="optFontWeight">
+              <option value="400">Regular (400)</option>
+              <option value="500">Medium (500)</option>
+              <option value="600">SemiBold (600)</option>
+              <option value="700">Bold (700)</option>
+            </select>
+          </label>
+          <label class="opt-field">
+            <span>اندازه فونت (px)</span>
+            <input type="number" id="optFontSize" min="12" max="26" step="1" />
+          </label>
+          <label class="opt-field">
+            <span>فاصله خطوط</span>
+            <input type="number" id="optLineHeight" min="1.2" max="2.6" step="0.1" />
+          </label>
+          <label class="opt-field">
+            <span>فاصله حروف (px)</span>
+            <input type="number" id="optLetterSpacing" min="-0.5" max="2" step="0.1" />
+          </label>
+        </div>
+      </section>
+
+      <section class="opt-panel" data-panel="direction">
+        <div class="opt-row">
+          <div>
+            <strong>فعال بودن تشخیص هوشمند RTL/LTR</strong>
+            <p>بر اساس نسبت واقعی حروف فارسی/عربی به لاتین، بدون دستکاری کد و فرمول.</p>
+          </div>
+          <input type="checkbox" id="optSmartDirection" />
+        </div>
+        <div class="opt-grid">
+          <label class="opt-field">
+            <span>حالت جهت‌دهی</span>
+            <select id="optDirectionMode">
+              <option value="auto">تشخیص هوشمند (Auto)</option>
+              <option value="rtl">راست‌به‌چپ اجباری (RTL)</option>
+              <option value="ltr">چپ‌به‌راست اجباری (LTR)</option>
+              <option value="site">رفتار پیش‌فرض سایت</option>
+            </select>
+          </label>
+          <label class="opt-field">
+            <span>آستانه نسبت حروف فارسی برای شروع RTL</span>
+            <input type="number" id="optRtlThreshold" min="0.05" max="0.9" step="0.05" />
+          </label>
+        </div>
+      </section>
+
+      <section class="opt-panel" data-panel="websites">
+        <table class="opt-table" id="sitesTable">
+          <thead>
+            <tr>
+              <th>سایت</th>
+              <th>وضعیت</th>
+              <th>فونت اختصاصی</th>
+              <th>جهت اختصاصی</th>
+              <th>بازنشانی</th>
+            </tr>
+          </thead>
+          <tbody id="sitesTbody"></tbody>
+        </table>
+      </section>
+
+      <section class="opt-panel" data-panel="exceptions">
+        <label class="opt-field">
+          <span>سلکتورهای CSS مستثنا (هر خط یک سلکتور)</span>
+          <textarea id="optExcludeSelectors" rows="6" dir="ltr" placeholder=".my-custom-code-block&#10;.sidebar-widget"></textarea>
+        </label>
+        <p class="opt-hint">عناصر pre، code، kbd، samp، svg، math، .katex، .MathJax و ویرایشگرهای کد همیشه به‌صورت پیش‌فرض مستثنا هستند.</p>
+      </section>
+
+      <section class="opt-panel" data-panel="custom-fonts">
+        <label class="opt-field">
+          <span>نام فونت محلی نصب‌شده روی سیستم کاربر</span>
+          <input type="text" id="optCustomFontName" dir="ltr" placeholder="IRANSansX / Dana / Estedad" />
+        </label>
+        <p class="opt-hint">برای استفاده، گزینه «فونت محلی سفارشی» را از بخش تایپوگرافی انتخاب کنید. PersianFlow هیچ فونتی را از اینترنت دانلود نمی‌کند.</p>
+      </section>
+
+      <section class="opt-panel" data-panel="backup">
+        <div class="opt-actions">
+          <button type="button" class="opt-btn primary" id="exportBtn">خروجی JSON تنظیمات</button>
+          <button type="button" class="opt-btn" id="importBtn">ورودی JSON</button>
+          <button type="button" class="opt-btn danger" id="resetBtn">بازنشانی به پیش‌فرض</button>
+        </div>
+        <label class="opt-field">
+          <span>محتوای پشتیبان (JSON)</span>
+          <textarea id="backupJson" rows="10" dir="ltr"></textarea>
+        </label>
+      </section>
+
+      <section class="opt-panel" data-panel="about">
+        <p><strong>PersianFlow نسخه 1.0.0</strong> — افزونه متن‌باز بهبود نمایش فارسی در ابزارهای هوش مصنوعی با معماری مشترک برای Google Chrome و Mozilla Firefox (Manifest V3).</p>
+        <p>تمام پردازش‌ها به‌صورت کامل روی دستگاه کاربر انجام می‌شوند. هیچ داده‌ای از گفتگوها، کوکی‌ها یا حساب کاربری خوانده یا ارسال نمی‌شود.</p>
+        <p><strong>مجوز فونت:</strong> Vazirmatn و Vazirmatn FD تحت مجوز SIL Open Font License 1.1 در فایل <code>assets/fonts/OFL-Vazirmatn.txt</code> همراه افزونه عرضه شده‌اند.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../browser/browser-api.js"></script>
+  <script src="../core/settings-manager.js"></script>
+  <script src="../core/site-manager.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

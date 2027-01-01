@@ -1,0 +1,106 @@
+/* PersianFlow Content Stylesheet
+ * Strictly scoped under html[data-pf-active="true"].
+ * Never touches code blocks, inline code, math formulas, SVGs, or icon fonts.
+ */
+
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] {
+  font-family: var(--pf-font-family, "PF Vazirmatn", Tahoma, Arial, sans-serif);
+}
+
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"][data-pf-dir="rtl"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"][data-pf-dir="rtl"] {
+  font-size: var(--pf-font-size, 15px);
+  font-weight: var(--pf-font-weight, 400);
+  line-height: var(--pf-line-height, 1.8);
+  letter-spacing: var(--pf-letter-spacing, 0px);
+}
+
+/* Heading weights remain visually distinct inside RTL AI responses */
+html[data-pf-active="true"][data-pf-font="on"] :is(h1, h2, h3, h4)[data-pf-block="1"][data-pf-dir="rtl"] {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Smart direction rules using native CSS logical properties */
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="rtl"] {
+  direction: rtl;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="ltr"] {
+  direction: ltr;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+/* Lists & blockquotes mirror cleanly when RTL */
+html[data-pf-active="true"][data-pf-rtl="on"] :is(ul, ol)[data-pf-dir="rtl"],
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="rtl"] > :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+  padding-inline-end: 0;
+}
+
+html[data-pf-active="true"][data-pf-rtl="on"] blockquote[data-pf-dir="rtl"] {
+  padding-inline-start: 1rem;
+  padding-inline-end: 0;
+}
+
+/* Tables preserve cell alignment and clean RTL reading order */
+html[data-pf-active="true"][data-pf-rtl="on"] table[data-pf-dir="rtl"] {
+  direction: rtl;
+}
+
+html[data-pf-active="true"][data-pf-rtl="on"] table[data-pf-dir="rtl"] :is(th, td) {
+  text-align: start;
+}
+
+/* Code blocks, inline code, terminal outputs, URLs, and Math formulas are strictly LTR isolated */
+html[data-pf-active="true"] pre,
+html[data-pf-active="true"] code,
+html[data-pf-active="true"] kbd,
+html[data-pf-active="true"] samp,
+html[data-pf-active="true"] [data-pf-code-ltr="1"],
+html[data-pf-active="true"] .katex,
+html[data-pf-active="true"] .katex-display,
+html[data-pf-active="true"] .MathJax,
+html[data-pf-active="true"] mjx-container,
+html[data-pf-active="true"] math,
+html[data-pf-active="true"] .monaco-editor,
+html[data-pf-active="true"] .CodeMirror,
+html[data-pf-active="true"] .cm-editor {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+html[data-pf-active="true"] pre,
+html[data-pf-active="true"] pre code {
+  text-align: left !important;
+}
+
+/* Inline code stays crisp and isolated inside Persian prose */
+html[data-pf-active="true"] [data-pf-dir="rtl"] code:not(pre code) {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+  font-family: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+/* Prevent links containing URLs/domains from scrambling inside Persian text */
+html[data-pf-active="true"] [data-pf-dir="rtl"] a {
+  unicode-bidi: isolate;
+}

@@ -1,0 +1,344 @@
+{
+  "generatedAt": "2027-01-01T16:11:58.831Z",
+  "version": "1.0.0",
+  "environment": {
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "chromiumBinary": true,
+    "firefoxBinary": false
+  },
+  "summary": {
+    "unitPassed": 14,
+    "unitFailed": 0,
+    "integrationPassed": 5,
+    "integrationFailed": 0,
+    "chromePassed": 14,
+    "chromeFailed": 0,
+    "firefoxChecksPassed": 4,
+    "firefoxChecksFailed": 0
+  },
+  "unit": {
+    "file": "tests/unit/direction-engine.test.js",
+    "exitCode": 0,
+    "durationMs": 757,
+    "passed": 14,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "Pure Persian text resolves to RTL",
+        "passed": true
+      },
+      {
+        "name": "Pure Arabic text resolves to RTL",
+        "passed": true
+      },
+      {
+        "name": "Pure English text resolves to LTR",
+        "passed": true
+      },
+      {
+        "name": "Mixed Persian-English sentence with npm install resolves to RTL without mutation",
+        "passed": true
+      },
+      {
+        "name": "Mixed sentence predominantly English resolves to LTR",
+        "passed": true
+      },
+      {
+        "name": "URLs resolve strictly to LTR",
+        "passed": true
+      },
+      {
+        "name": "Email addresses resolve strictly to LTR",
+        "passed": true
+      },
+      {
+        "name": "Terminal commands resolve strictly to LTR",
+        "passed": true
+      },
+      {
+        "name": "Code snippets resolve strictly to LTR",
+        "passed": true
+      },
+      {
+        "name": "LaTeX math formulas preserve LTR direction",
+        "passed": true
+      },
+      {
+        "name": "Numbers, versions, phone numbers, dates, negative decimals are handled accurately",
+        "passed": true
+      },
+      {
+        "name": "Punctuation-only or neutral strings do not crash and return null/fallback dir",
+        "passed": true
+      },
+      {
+        "name": "FontEngine builds valid @font-face declarations for bundled Vazirmatn and Vazirmatn FD",
+        "passed": true
+      },
+      {
+        "name": "SettingsManager validates, clamps, migrates, and isolates unknown sites",
+        "passed": true
+      }
+    ]
+  },
+  "integration": {
+    "file": "tests/integration/dom-integration.test.js",
+    "exitCode": 0,
+    "durationMs": 2078,
+    "passed": 5,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "Site adapters match all 8 supported domains and fallback to generic on unknown domain",
+        "passed": true
+      },
+      {
+        "name": "Element processor fixes Persian prose, keeps English LTR, protects code & KaTeX math, preserves original text",
+        "passed": true
+      },
+      {
+        "name": "Input handler detects live Persian/English direction in textarea & contenteditable without altering value",
+        "passed": true
+      },
+      {
+        "name": "MutationObserver handles streaming chunks incrementally without losing direction lock",
+        "passed": true
+      },
+      {
+        "name": "StyleManager injects and cleanly removes Vazirmatn font faces & theme variables",
+        "passed": true
+      }
+    ]
+  },
+  "browsers": {
+    "chrome": {
+      "browser": "Google Chrome (Chromium Headless Shell)",
+      "version": "HeadlessChrome/155.0.8059.12",
+      "status": "passed",
+      "mode": "real_browser_cdp",
+      "passed": 14,
+      "failed": 0,
+      "loadedFonts": [
+        "PF Vazirmatn 400"
+      ],
+      "checks": [
+        {
+          "name": "بارگذاری واقعی فونت Vazirmatn از بسته محلی",
+          "passed": true
+        },
+        {
+          "name": "راست‌چین شدن پاراگراف فارسی و ترکیبی (npm install)",
+          "passed": true
+        },
+        {
+          "name": "چپ‌چین ماندن پاراگراف انگلیسی خالص",
+          "passed": true
+        },
+        {
+          "name": "چپ‌چین بودن URL",
+          "passed": true
+        },
+        {
+          "name": "چپ‌چین بودن ایمیل",
+          "passed": true
+        },
+        {
+          "name": "راست‌چین بودن جدول فارسی",
+          "passed": true
+        },
+        {
+          "name": "راست‌چین بودن لیست فارسی و اعداد",
+          "passed": true
+        },
+        {
+          "name": "ایزوله و LTR ماندن بلوک کد (pre)",
+          "passed": true
+        },
+        {
+          "name": "ایزوله و LTR ماندن فرمول ریاضی (KaTeX)",
+          "passed": true
+        },
+        {
+          "name": "تشخیص زنده جهت فارسی در textarea بدون تغییر مقدار",
+          "passed": true
+        },
+        {
+          "name": "تغییر خودکار جهت انگلیسی در textarea",
+          "passed": true
+        },
+        {
+          "name": "پردازش Streaming بدون تغییر جهت و پرش",
+          "passed": true
+        },
+        {
+          "name": "تغییر فونت به Vazirmatn FD",
+          "passed": true
+        },
+        {
+          "name": "پاک‌سازی کامل DOM هنگام خاموش کردن افزونه",
+          "passed": true
+        }
+      ],
+      "snapshots": {
+        "faMixed": {
+          "dirAttr": "rtl",
+          "computedDir": "rtl",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "برای اجرای دستور npm install از ترمینال استفاده کنید (نسخه v"
+        },
+        "enPara": {
+          "dirAttr": "ltr",
+          "computedDir": "ltr",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "You can also run the test suite with Node.js built-in runner"
+        },
+        "urlPara": {
+          "dirAttr": "ltr",
+          "computedDir": "ltr",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "https://aistudio.google.com/docs"
+        },
+        "emailPara": {
+          "dirAttr": "ltr",
+          "computedDir": "ltr",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "contact@persianflow.local"
+        },
+        "codePre": {
+          "dirAttr": "ltr",
+          "computedDir": "ltr",
+          "computedTextAlign": "left",
+          "computedFont": "monospace",
+          "unicodeBidi": "isolate",
+          "text": "const greet = (name: string) => `Hello ${name}`;"
+        },
+        "katexEl": {
+          "dirAttr": "ltr",
+          "computedDir": "ltr",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "isolate",
+          "text": "E = mc^2"
+        },
+        "tableEl": {
+          "dirAttr": "rtl",
+          "computedDir": "rtl",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "ویژگیوضعیت\n          \n          \n            راست‌به‌چپ هوشم"
+        },
+        "listEl": {
+          "dirAttr": "rtl",
+          "computedDir": "rtl",
+          "computedTextAlign": "start",
+          "computedFont": "\"PF Vazirmatn\", Vazirmatn, Tahoma, Arial, sans-serif",
+          "unicodeBidi": "plaintext",
+          "text": "مورد اول: پشتیبانی کامل از فارسی"
+        }
+      },
+      "note": "تمامی تست‌های DOM، فونت Vazirmatn، جهت‌دهی ترکیبی، Streaming و پاک‌سازی در موتور واقعی Chromium اجرا شدند. بررسی روی دامنه‌های نیازمند ورود (chatgpt.com، aistudio.google.com، chat.deepseek.com) به دلیل نیاز به حساب کاربری در این محیط به‌صورت Fixture مطابق ساختار DOM واقعی انجام شده است."
+    },
+    "firefox": {
+      "browser": "Mozilla Firefox",
+      "version": "not_installed_in_sandbox",
+      "status": "package_verified_binary_unavailable",
+      "mode": "manifest_and_api_verified",
+      "passed": 4,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "ساختار Manifest V3 مخصوص Firefox (background.scripts بدون service_worker)",
+          "passed": true
+        },
+        {
+          "name": "شناسه معتبر browser_specific_settings.gecko.id",
+          "passed": true
+        },
+        {
+          "name": "تولید بسته فشرده persianflow-firefox.zip",
+          "passed": true
+        },
+        {
+          "name": "تولید بسته persianflow-firefox.xpi (امضانشده)",
+          "passed": true
+        }
+      ],
+      "note": "باینری اجرایی Mozilla Firefox در این کانتینر نصب نیست؛ بنابراین اجرای زنده مرورگر فایرفاکس در این محیط گزارش کاذب ندارد. بسته XPI/ZIP، سازگاری Manifest V3 مبتنی بر Event Page، نبود service_worker و یکسان‌سازی browser.* API در لایه build/validate/jsdom کاملاً تأیید شده‌اند و آماده تست با about:debugging هستند."
+    }
+  },
+  "sites": [
+    {
+      "host": "chatgpt.com",
+      "name": "ChatGPT",
+      "tier": "MVP",
+      "adapter": "verified_fixture",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "aistudio.google.com",
+      "name": "Google AI Studio",
+      "tier": "MVP",
+      "adapter": "verified_fixture",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "chat.deepseek.com",
+      "name": "DeepSeek",
+      "tier": "MVP",
+      "adapter": "verified_fixture",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "gemini.google.com",
+      "name": "Google Gemini",
+      "tier": "Extended",
+      "adapter": "verified_adapter_match",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "claude.ai",
+      "name": "Claude",
+      "tier": "Extended",
+      "adapter": "verified_adapter_match",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "copilot.microsoft.com",
+      "name": "Microsoft Copilot",
+      "tier": "Extended",
+      "adapter": "verified_adapter_match",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "perplexity.ai",
+      "name": "Perplexity",
+      "tier": "Extended",
+      "adapter": "verified_adapter_match",
+      "liveAuthTest": "requires_user_account"
+    },
+    {
+      "host": "grok.com",
+      "name": "Grok",
+      "tier": "Extended",
+      "adapter": "verified_adapter_match",
+      "liveAuthTest": "requires_user_account"
+    }
+  ],
+  "limitations": [
+    "باینری اجرایی Mozilla Firefox در این کانتینر نصب نیست؛ ساختار Manifest V3 مبتنی بر Event Page و بسته‌های XPI/ZIP اعتبارسنجی شده اما تست زنده رندر در Firefox نیازمند اجرای دستی یا محیط CI دارای Firefox است.",
+    "سایت‌های ChatGPT، Google AI Studio، DeepSeek و سایر ابزارها نیازمند حساب کاربری و نشست لاگین‌شده هستند؛ تست‌ها روی Fixture مطابق ساختار DOM واقعی هر سایت انجام شده‌اند.",
+    "بسته persianflow-firefox.xpi به‌صورت امضانشده تولید شده است و برای نصب دائمی در Firefox Release نیازمند امضا در Mozilla Add-ons (AMO) است.",
+    "فونت‌های Sahel و Shabnam به دلیل نبود فایل مجوز تأییدشده همراه پروژه، به‌صورت پیش‌فرض داخل بسته قرار داده نشده‌اند و تنها Vazirmatn و Vazirmatn FD (با مجوز SIL OFL 1.1) بسته‌بندی شده‌اند."
+  ]
+}

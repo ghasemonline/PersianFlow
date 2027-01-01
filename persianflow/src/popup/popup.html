@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersianFlow</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="pf-popup">
+    <header class="pf-header">
+      <div class="pf-brand">
+        <img src="../assets/icons/icon-32.png" alt="PersianFlow" width="24" height="24" />
+        <span class="pf-title">PersianFlow</span>
+      </div>
+      <label class="pf-switch" title="فعال/غیرفعال کردن کلی افزونه">
+        <input type="checkbox" id="globalEnabled" />
+        <span class="pf-slider"></span>
+      </label>
+    </header>
+
+    <section class="pf-site-row">
+      <div>
+        <div class="pf-site-name" id="siteName">در حال شناسایی…</div>
+        <div class="pf-site-host" id="siteHost">—</div>
+      </div>
+      <button type="button" class="pf-btn-toggle" id="siteToggleBtn">فعال در این سایت</button>
+    </section>
+
+    <section class="pf-section">
+      <div class="pf-control-row">
+        <span>راست‌به‌چپ هوشمند (RTL)</span>
+        <label class="pf-switch small">
+          <input type="checkbox" id="smartDirection" />
+          <span class="pf-slider"></span>
+        </label>
+      </div>
+      <div class="pf-control-row">
+        <span>اعمال فونت فارسی</span>
+        <label class="pf-switch small">
+          <input type="checkbox" id="fontEnhancement" />
+          <span class="pf-slider"></span>
+        </label>
+      </div>
+      <div class="pf-control-row">
+        <span>اصلاح کادر ورودی</span>
+        <label class="pf-switch small">
+          <input type="checkbox" id="inputEnhancement" />
+          <span class="pf-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="pf-section">
+      <div class="pf-field">
+        <label for="fontSelect">فونت نمایش</label>
+        <select id="fontSelect">
+          <option value="Vazirmatn">Vazirmatn</option>
+          <option value="Vazirmatn FD">Vazirmatn FD (ارقام فارسی)</option>
+          <option value="Sahel">Sahel</option>
+          <option value="Shabnam">Shabnam</option>
+          <option value="Tahoma">Tahoma</option>
+          <option value="Arial">Arial</option>
+          <option value="System Default">پیش‌فرض سیستم</option>
+          <option value="Custom Local Font">فونت محلی سفارشی</option>
+        </select>
+      </div>
+
+      <div class="pf-field">
+        <label for="directionMode">جهت پیش‌فرض متن</label>
+        <div class="pf-segmented" id="directionSegment">
+          <button type="button" data-mode="auto">هوشمند</button>
+          <button type="button" data-mode="rtl">RTL</button>
+          <button type="button" data-mode="ltr">LTR</button>
+          <button type="button" data-mode="site">سایت</button>
+        </div>
+      </div>
+
+      <div class="pf-field">
+        <div class="pf-range-head">
+          <label for="fontSize">اندازه فونت</label>
+          <span class="pf-mono" id="fontSizeValue">15px</span>
+        </div>
+        <input type="range" id="fontSize" min="12" max="22" step="1" />
+      </div>
+
+      <div class="pf-field">
+        <div class="pf-range-head">
+          <label for="lineHeight">فاصله خطوط</label>
+          <span class="pf-mono" id="lineHeightValue">1.8</span>
+        </div>
+        <input type="range" id="lineHeight" min="1.3" max="2.4" step="0.1" />
+      </div>
+    </section>
+
+    <footer class="pf-footer">
+      <span class="pf-saved" id="saveStatus">ذخیره محلی آماده</span>
+      <button type="button" class="pf-link-btn" id="openOptionsBtn">تنظیمات پیشرفته</button>
+    </footer>
+  </div>
+
+  <script src="../browser/browser-api.js"></script>
+  <script src="../core/settings-manager.js"></script>
+  <script src="../core/site-manager.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

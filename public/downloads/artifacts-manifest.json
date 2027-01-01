@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2027-01-01T16:11:53.998Z",
+  "version": "1.0.0",
+  "artifacts": {
+    "chromeZip": {
+      "file": "dist/chrome/persianflow-chrome.zip",
+      "bytes": 446497,
+      "sha256": "d23dc0b6693b276dceb1f60607a3fd21448557f7e13a9173646eba5a2baab135"
+    },
+    "firefoxZip": {
+      "file": "dist/firefox/persianflow-firefox.zip",
+      "bytes": 446607,
+      "sha256": "767df07391f3e2400fb545e6fbfa8318fdcd25b367c2b0a0a1728176e23983a6"
+    },
+    "firefoxXpi": {
+      "file": "dist/firefox/persianflow-firefox.xpi",
+      "bytes": 446607,
+      "sha256": "767df07391f3e2400fb545e6fbfa8318fdcd25b367c2b0a0a1728176e23983a6"
+    },
+    "sourceZip": {
+      "file": "dist/persianflow-source.zip",
+      "bytes": 473863,
+      "sha256": "9e41035d9bafa01e6e77cbe3c99075d77b68d380225d64e1601f3f4b728fa8f0"
+    }
+  }
+}
