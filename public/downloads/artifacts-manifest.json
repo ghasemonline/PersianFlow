@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:25:08.174Z",
+  "generatedAt": "2027-01-01T17:30:27.822Z",
   "version": "1.0.0",
   "artifacts": {
     "chromeZip": {
@@ -19,8 +19,8 @@
     },
     "sourceZip": {
       "file": "dist/persianflow-source.zip",
-      "bytes": 476090,
-      "sha256": "154b957361127d227ca9031dffa9c5e5c075cb5aab85f7cad109a7e4b9d87bf1"
+      "bytes": 483778,
+      "sha256": "f1d2a264fe821d7e447187b839c60ced6313f04d65840a5230e704fb3b4e8e45"
     }
   }
 }
