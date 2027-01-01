@@ -76,16 +76,16 @@
 
 ## خروجی‌های آماده نصب (لینک دانلود مستقیم در GitHub)
 
-> چون پوشه `dist/` در `.gitignore` قرار دارد، لینک‌های زیر مستقیماً به فایل‌های داخل `public/downloads/` با پارامتر `?raw=true` اشاره می‌کنند تا روی گیت‌هاب همیشه قابل دانلود باشند.
+> برای جلوگیری از خطای روتر داخلی گیت‌هاب روی فایل‌های باینری، لینک‌های زیر مستقیماً به آدرس `raw.githubusercontent.com` اشاره می‌کنند تا با یک کلیک دانلود شوند.
 
 | فایل خروجی | مرورگر / کاربرد | حجم | لینک دانلود مستقیم | هش `SHA-256` |
 |---|---|---:|---|---|
-| `persianflow-chrome.zip` | Chrome · Edge · Brave (`service_worker`) | 437.4 KB | [دانلود Chrome ZIP](../public/downloads/persianflow-chrome.zip?raw=true) | `0fb528c09387…024d1` |
-| `persianflow-firefox.xpi` | Mozilla Firefox (`background.scripts` · امضانشده) | 437.5 KB | [دانلود Firefox XPI](../public/downloads/persianflow-firefox.xpi?raw=true) | `853afc83d726…bde4e` |
-| `persianflow-firefox.zip` | Mozilla Firefox (آپلود و امضا در AMO) | 437.5 KB | [دانلود Firefox ZIP](../public/downloads/persianflow-firefox.zip?raw=true) | `853afc83d726…bde4e` |
-| `persianflow-source.zip` | سورس‌کد کامل، تست‌ها و مستندات | 472.4 KB | [دانلود سورس کامل](../public/downloads/persianflow-source.zip?raw=true) | `f1d2a264fe82…e8e45` |
-| `artifacts-manifest.json` | هش و حجم دقیق همه بسته‌ها | — | [مشاهده مانیفست](../public/downloads/artifacts-manifest.json?raw=true) | — |
-| `browser-test-report.json` | گزارش JSON تست‌های واحد، jsdom و Chromium | — | [دانلود گزارش تست](../public/downloads/browser-test-report.json?raw=true) | — |
+| `persianflow-chrome.zip` | Chrome · Edge · Brave (`service_worker`) | 437.4 KB | [دانلود Chrome ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-chrome.zip) | `0fb528c09387…024d1` |
+| `persianflow-firefox.xpi` | Mozilla Firefox (`background.scripts` · امضانشده) | 437.5 KB | [دانلود Firefox XPI](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.xpi) | `853afc83d726…bde4e` |
+| `persianflow-firefox.zip` | Mozilla Firefox (آپلود و امضا در AMO) | 437.5 KB | [دانلود Firefox ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.zip) | `853afc83d726…bde4e` |
+| `persianflow-source.zip` | سورس‌کد کامل، تست‌ها و مستندات | 472.4 KB | [دانلود سورس کامل](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-source.zip) | `f1d2a264fe82…e8e45` |
+| `artifacts-manifest.json` | هش و حجم دقیق همه بسته‌ها | — | [مشاهده مانیفست](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/artifacts-manifest.json) | — |
+| `browser-test-report.json` | گزارش JSON تست‌های واحد، jsdom و Chromium | — | [دانلود گزارش تست](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/browser-test-report.json) | — |
 
 > **نکته:** تمام بسته‌ها توسط اسکریپت `scripts/package.js` با ماژول داخلی `zlib` خود Node.js ساخته می‌شوند و برای بسته‌بندی نیازی به `jszip` یا ابزار خارجی ندارند.
 

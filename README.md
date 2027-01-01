@@ -10,30 +10,29 @@
 
 ## دانلود مستقیم (GitHub)
 
-> روی لینک‌های زیر کلیک کنید تا فایل مستقیماً دانلود شود (`?raw=true`).  
-> *(مسیر `dist/` در `.gitignore` است؛ بنابراین لینک‌های دانلود به فایل‌های داخل `public/downloads/` اشاره می‌کنند تا در گیت‌هاب همیشه فعال باشند.)*
+> روی لینک‌های زیر کلیک کنید تا فایل بدون خطای صفحه‌خوان گیت‌هاب مستقیماً دانلود شود (از مسیر `raw.githubusercontent.com`).
 
 | بسته | مرورگر / کاربرد | حجم | لینک دانلود مستقیم | هش `SHA-256` |
 |---|---|---:|---|---|
-| `persianflow-chrome.zip` | **Google Chrome · Edge · Brave** (MV3 Service Worker) | 437.4 KB | [دانلود مستقیم Chrome ZIP](./public/downloads/persianflow-chrome.zip?raw=true) | `0fb528c09387…024d1` |
-| `persianflow-firefox.xpi` | **Mozilla Firefox** (MV3 Event Page · امضانشده) | 437.5 KB | [دانلود مستقیم Firefox XPI](./public/downloads/persianflow-firefox.xpi?raw=true) | `853afc83d726…bde4e` |
-| `persianflow-firefox.zip` | **Mozilla Firefox** (مناسب آپلود و امضا در AMO) | 437.5 KB | [دانلود مستقیم Firefox ZIP](./public/downloads/persianflow-firefox.zip?raw=true) | `853afc83d726…bde4e` |
-| `persianflow-source.zip` | **سورس کامل پروژه افزونه** | 472.4 KB | [دانلود مستقیم سورس کامل](./public/downloads/persianflow-source.zip?raw=true) | `f1d2a264fe82…e8e45` |
-| `browser-test-report.json` | **گزارش JSON تست‌های واقعی** | — | [دانلود گزارش تست](./public/downloads/browser-test-report.json?raw=true) | — |
+| `persianflow-chrome.zip` | **Google Chrome · Edge · Brave** (MV3 Service Worker) | 437.4 KB | [دانلود مستقیم Chrome ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-chrome.zip) | `0fb528c09387…024d1` |
+| `persianflow-firefox.xpi` | **Mozilla Firefox** (MV3 Event Page · امضانشده) | 437.5 KB | [دانلود مستقیم Firefox XPI](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.xpi) | `853afc83d726…bde4e` |
+| `persianflow-firefox.zip` | **Mozilla Firefox** (مناسب آپلود و امضا در AMO) | 437.5 KB | [دانلود مستقیم Firefox ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.zip) | `853afc83d726…bde4e` |
+| `persianflow-source.zip` | **سورس کامل پروژه افزونه** | 472.4 KB | [دانلود مستقیم سورس کامل](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-source.zip) | `f1d2a264fe82…e8e45` |
+| `browser-test-report.json` | **گزارش JSON تست‌های واقعی** | — | [دانلود گزارش تست](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/browser-test-report.json) | — |
 
 ---
 
 ## راهنمای نصب مختصر
 
 ### Google Chrome (و Microsoft Edge / Brave)
-1. فایل **[persianflow-chrome.zip](./public/downloads/persianflow-chrome.zip?raw=true)** را دانلود و در یک پوشه دائمی استخراج (Extract) کنید.
+1. فایل **[persianflow-chrome.zip](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-chrome.zip)** را دانلود و در یک پوشه دائمی استخراج (Extract) کنید.
 2. وارد `chrome://extensions` شوید (در Edge: `edge://extensions` و در Brave: `brave://extensions`).
 3. گزینه **Developer mode** را فعال کنید.
 4. روی **Load unpacked** کلیک کرده و پوشه‌ای را که فایل `manifest.json` مستقیماً داخل آن قرار دارد انتخاب کنید.
 5. تب سایت‌های AI (مثل `chat.deepseek.com`، `chatgpt.com` یا `aistudio.google.com`) را رفرش کنید.
 
 ### Mozilla Firefox
-1. فایل **[persianflow-firefox.xpi](./public/downloads/persianflow-firefox.xpi?raw=true)** یا **[persianflow-firefox.zip](./public/downloads/persianflow-firefox.zip?raw=true)** را دانلود کنید.
+1. فایل **[persianflow-firefox.xpi](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.xpi)** یا **[persianflow-firefox.zip](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.zip)** را دانلود کنید.
 2. آدرس `about:debugging#/runtime/this-firefox` را باز کرده و روی **Load Temporary Add-on…** کلیک کنید.
 3. فایل دانلودشده را انتخاب کنید.
 
