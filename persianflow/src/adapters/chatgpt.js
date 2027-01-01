@@ -11,17 +11,23 @@
     userMessages: [
       '[data-message-author-role="user"] .whitespace-pre-wrap',
       '[data-message-author-role="user"]',
+      '[data-testid^="conversation-turn"] .whitespace-pre-wrap',
     ],
     aiMessages: [
       '[data-message-author-role="assistant"] .markdown',
       '[data-message-author-role="assistant"]',
       'article .markdown',
+      '.markdown',
+      '.prose',
+      '[data-testid^="conversation-turn"] .markdown',
     ],
     inputs: [
       '#prompt-textarea',
-      'textarea[data-id]',
+      'div.ProseMirror[contenteditable="true"]',
       'div[contenteditable="true"][id="prompt-textarea"]',
+      'textarea[data-id]',
       'form textarea',
+      'textarea',
     ],
     exclude: [
       '.cm-editor',

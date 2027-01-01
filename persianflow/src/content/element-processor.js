@@ -12,6 +12,7 @@
     const DirectionEngine = deps.DirectionEngine;
     const processedCache = new WeakMap(); // element -> { sig, dir }
     const touchedElements = new Set();
+    const touchedCodeNodes = new Set();
 
     function isExcludedByAdapter(el, adapter, extraSelectors) {
       if (!el || el.nodeType !== 1) return true;
@@ -68,6 +69,11 @@
         restoreElement(el);
       });
       touchedElements.clear();
+      touchedCodeNodes.forEach((cn) => {
+        cn.removeAttribute('dir');
+        cn.removeAttribute('data-pf-code-ltr');
+      });
+      touchedCodeNodes.clear();
     }
 
     function computeSignature(text, mode, fontOn, rtlOn) {
@@ -206,6 +212,7 @@
           if (!cn.hasAttribute('dir')) {
             cn.setAttribute('dir', 'ltr');
             cn.setAttribute('data-pf-code-ltr', '1');
+            touchedCodeNodes.add(cn);
           }
         }
       });

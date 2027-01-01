@@ -74,7 +74,7 @@
     },
   });
 
-  async function init() {
+  async function reloadFromStorageAndApply() {
     const data = await BrowserAPI.storageGet(SettingsManager.STORAGE_KEY);
     currentSettings = SettingsManager.migrateAndValidate(data[SettingsManager.STORAGE_KEY]);
     applyState();
@@ -103,17 +103,25 @@
       });
       return false;
     }
-    if (message.type === 'PF_RESCAN') {
+    if (message.type === 'PF_APPLY_SETTINGS' && message.settings) {
+      // Apply immediately from popup message without waiting for async storage event
+      currentSettings = SettingsManager.migrateAndValidate(message.settings);
       applyState();
-      sendResponse({ ok: true, touchedCount: processor.getTouchedCount() });
+      sendResponse({ ok: true, active: effectiveSettings.active, touchedCount: processor.getTouchedCount() });
       return false;
+    }
+    if (message.type === 'PF_RESCAN') {
+      reloadFromStorageAndApply().then(() => {
+        sendResponse({ ok: true, active: effectiveSettings.active, touchedCount: processor.getTouchedCount() });
+      });
+      return true;
     }
     return false;
   });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
+    document.addEventListener('DOMContentLoaded', reloadFromStorageAndApply, { once: true });
   } else {
-    init();
+    reloadFromStorageAndApply();
   }
 })(typeof globalThis !== 'undefined' ? globalThis : window);

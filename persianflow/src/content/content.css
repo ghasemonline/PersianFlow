@@ -3,8 +3,10 @@
  * Never touches code blocks, inline code, math formulas, SVGs, or icon fonts.
  */
 
+/* Font family applies to prose messages, blocks, and prompt inputs */
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"],
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"] :not(pre, code, kbd, samp, svg, svg *, math, math *, .katex, .katex *, .MathJax, .MathJax *, mjx-container, mjx-container *, .material-symbols-outlined, .material-icons, .fa, .lucide),
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"],
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] p,
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] div,
@@ -12,35 +14,58 @@ html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"]::placeholder 
   font-family: var(--pf-font-family, "PF Vazirmatn", Tahoma, Arial, sans-serif) !important;
 }
 
-html[data-pf-active="true"][data-pf-font="on"] [data-pf-input-dir="rtl"] {
-  font-size: var(--pf-font-size, 15px);
-  line-height: var(--pf-line-height, 1.8);
+/* Font size, weight, line-height, and letter-spacing enforced with !important to beat ChatGPT/DeepSeek/Tailwind/Prose overrides */
+html[data-pf-active="true"][data-pf-font="on"] :is(p, li, blockquote, td, th, dd, dt, figcaption, summary)[data-pf-block="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"]:not(:has([data-pf-block="1"])) {
+  font-size: var(--pf-font-size, 15px) !important;
+  font-weight: var(--pf-font-weight, 400) !important;
+  line-height: var(--pf-line-height, 1.8) !important;
+  letter-spacing: var(--pf-letter-spacing, 0px) !important;
 }
 
-html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"][data-pf-dir="rtl"],
-html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"][data-pf-dir="rtl"] {
-  font-size: var(--pf-font-size, 15px);
-  font-weight: var(--pf-font-weight, 400);
-  line-height: var(--pf-line-height, 1.8);
-  letter-spacing: var(--pf-letter-spacing, 0px);
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] p {
+  font-size: var(--pf-font-size, 15px) !important;
+  line-height: var(--pf-line-height, 1.8) !important;
 }
 
-/* Heading weights remain visually distinct inside RTL AI responses */
-html[data-pf-active="true"][data-pf-font="on"] :is(h1, h2, h3, h4)[data-pf-block="1"][data-pf-dir="rtl"] {
-  font-weight: 700;
-  line-height: 1.5;
+/* Proportional heading hierarchy matching user font-size slider */
+html[data-pf-active="true"][data-pf-font="on"] h1[data-pf-block="1"] {
+  font-size: calc(var(--pf-font-size, 15px) * 1.45) !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+}
+html[data-pf-active="true"][data-pf-font="on"] h2[data-pf-block="1"] {
+  font-size: calc(var(--pf-font-size, 15px) * 1.3) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+html[data-pf-active="true"][data-pf-font="on"] h3[data-pf-block="1"] {
+  font-size: calc(var(--pf-font-size, 15px) * 1.15) !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+}
+html[data-pf-active="true"][data-pf-font="on"] h4[data-pf-block="1"] {
+  font-size: calc(var(--pf-font-size, 15px) * 1.05) !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+}
+
+/* Preserve bold emphasis inside prose */
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"] :is(strong, b) {
+  font-weight: 700 !important;
 }
 
 /* Smart direction rules using native CSS logical properties */
 html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="rtl"] {
-  direction: rtl;
-  text-align: start;
+  direction: rtl !important;
+  text-align: start !important;
   unicode-bidi: plaintext;
 }
 
 html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="ltr"] {
-  direction: ltr;
-  text-align: start;
+  direction: ltr !important;
+  text-align: start !important;
   unicode-bidi: plaintext;
 }
 
@@ -72,11 +97,11 @@ html[data-pf-active="true"][data-pf-rtl="on"] blockquote[data-pf-dir="rtl"] {
 
 /* Tables preserve cell alignment and clean RTL reading order */
 html[data-pf-active="true"][data-pf-rtl="on"] table[data-pf-dir="rtl"] {
-  direction: rtl;
+  direction: rtl !important;
 }
 
 html[data-pf-active="true"][data-pf-rtl="on"] table[data-pf-dir="rtl"] :is(th, td) {
-  text-align: start;
+  text-align: start !important;
 }
 
 /* Code blocks, inline code, terminal outputs, URLs, and Math formulas are strictly LTR isolated */
@@ -107,7 +132,7 @@ html[data-pf-active="true"] [data-pf-dir="rtl"] code:not(pre code) {
   unicode-bidi: isolate;
   direction: ltr;
   display: inline-block;
-  font-family: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace !important;
 }
 
 /* Prevent links containing URLs/domains from scrambling inside Persian text */

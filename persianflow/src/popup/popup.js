@@ -66,7 +66,10 @@
     settings = SettingsManager.migrateAndValidate(settings);
     await BrowserAPI.storageSet({ [SettingsManager.STORAGE_KEY]: settings });
     if (typeof activeTabId === 'number') {
-      await BrowserAPI.sendMessageToTab(activeTabId, { type: 'PF_RESCAN' });
+      await BrowserAPI.sendMessageToTab(activeTabId, {
+        type: 'PF_APPLY_SETTINGS',
+        settings,
+      });
     }
     showSaved('تنظیمات ذخیره شد');
   }
@@ -147,15 +150,29 @@
     });
   });
 
+  let previewTimer = null;
+  function sendLivePreview() {
+    if (previewTimer !== null || typeof activeTabId !== 'number') return;
+    previewTimer = setTimeout(() => {
+      previewTimer = null;
+      BrowserAPI.sendMessageToTab(activeTabId, {
+        type: 'PF_APPLY_SETTINGS',
+        settings: SettingsManager.migrateAndValidate(settings),
+      });
+    }, 40);
+  }
+
   els.fontSize.addEventListener('input', () => {
     settings.fontSize = Number(els.fontSize.value);
     els.fontSizeValue.textContent = `${settings.fontSize}px`;
+    sendLivePreview();
   });
   els.fontSize.addEventListener('change', persist);
 
   els.lineHeight.addEventListener('input', () => {
     settings.lineHeight = Number(els.lineHeight.value);
     els.lineHeightValue.textContent = settings.lineHeight.toFixed(1);
+    sendLivePreview();
   });
   els.lineHeight.addEventListener('change', persist);
 

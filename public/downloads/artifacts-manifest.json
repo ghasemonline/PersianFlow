@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2027-01-01T17:15:43.918Z",
+  "generatedAt": "2027-01-01T17:25:08.174Z",
   "version": "1.0.0",
   "artifacts": {
     "chromeZip": {
       "file": "dist/chrome/persianflow-chrome.zip",
-      "bytes": 447270,
-      "sha256": "39512b2e1e9f799f77a37df2ae4207eec4da75bb633eef9168b35ec00d57ac62"
+      "bytes": 447921,
+      "sha256": "0fb528c0938716d81cbe55839554a9c2d99fec15a158c6658b9f0bf9c37024d1"
     },
     "firefoxZip": {
       "file": "dist/firefox/persianflow-firefox.zip",
-      "bytes": 447373,
-      "sha256": "e3a4e6c327ec19f649966bc47640f32a6c84e06db6467371cd4b209d2343b6d9"
+      "bytes": 448024,
+      "sha256": "853afc83d726496154a85744d98362169a97296235f61d37f91d9f22238bde4e"
     },
     "firefoxXpi": {
       "file": "dist/firefox/persianflow-firefox.xpi",
-      "bytes": 447373,
-      "sha256": "e3a4e6c327ec19f649966bc47640f32a6c84e06db6467371cd4b209d2343b6d9"
+      "bytes": 448024,
+      "sha256": "853afc83d726496154a85744d98362169a97296235f61d37f91d9f22238bde4e"
     },
     "sourceZip": {
       "file": "dist/persianflow-source.zip",
-      "bytes": 475252,
-      "sha256": "9b3e6c22f2ed774eb5987a8cd6b38178b1dd06e421c52fc2b158bfcef9a0210f"
+      "bytes": 476090,
+      "sha256": "154b957361127d227ca9031dffa9c5e5c075cb5aab85f7cad109a7e4b9d87bf1"
     }
   }
 }

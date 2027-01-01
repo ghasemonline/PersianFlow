@@ -276,13 +276,17 @@ async function runRealChromiumTests(chromiumPath) {
         const streamDirAfterChunk = streamTarget.getAttribute('dir');
         obs.stop();
 
-        // Font switching test (Vazirmatn FD)
+        // Font switching & font-size override test (Vazirmatn FD, 20px beating site CSS)
+        const siteStyle = document.createElement('style');
+        siteStyle.textContent = '.markdown p { font-size: 14px; line-height: 1.4; }';
+        document.head.appendChild(siteStyle);
         const fdSettings = PF.SettingsManager.resolveForSite(
-          Object.assign({}, PF.SettingsManager.createDefaultSettings(), { defaultFont: 'Vazirmatn FD' }),
+          Object.assign({}, PF.SettingsManager.createDefaultSettings(), { defaultFont: 'Vazirmatn FD', fontSize: 20, lineHeight: 2.0 }),
           'chatgpt.com'
         );
         PF.StyleManager.applyThemeVariables(document, fdSettings, PF.FontEngine);
         const switchedFontVar = document.documentElement.style.getPropertyValue('--pf-font-family');
+        const computedFontSizeOn = getComputedStyle(document.querySelector('#fa-mixed-para')).fontSize;
 
         // Toggle OFF clean restore test
         processor.restoreAll();
@@ -290,6 +294,7 @@ async function runRealChromiumTests(chromiumPath) {
         PF.StyleManager.removeStyles(document);
         const restoredFaDir = document.querySelector('#fa-mixed-para').getAttribute('dir');
         const restoredActive = document.documentElement.getAttribute('data-pf-active');
+        const restoredFontSize = getComputedStyle(document.querySelector('#fa-mixed-para')).fontSize;
 
         const checks = [
           { name: 'بارگذاری واقعی فونت Vazirmatn از بسته محلی', passed: loadedFonts.some((f) => f.includes('PF Vazirmatn')) },
@@ -304,8 +309,8 @@ async function runRealChromiumTests(chromiumPath) {
           { name: 'تشخیص زنده جهت فارسی در textarea بدون تغییر مقدار', passed: taFaDir === 'rtl' && taFaValPreserved },
           { name: 'تغییر خودکار جهت انگلیسی در textarea', passed: taEnDir === 'ltr' },
           { name: 'پردازش Streaming بدون تغییر جهت و پرش', passed: streamDirAfterStart === 'rtl' && streamDirAfterChunk === 'rtl' && streamBatch >= 1 },
-          { name: 'تغییر فونت به Vazirmatn FD', passed: switchedFontVar.includes('PF Vazirmatn FD') },
-          { name: 'پاک‌سازی کامل DOM هنگام خاموش کردن افزونه', passed: restoredFaDir === null && restoredActive === null },
+          { name: 'تغییر فونت به Vazirmatn FD و غلبه font-size (20px) بر CSS سایت', passed: switchedFontVar.includes('PF Vazirmatn FD') && computedFontSizeOn === '20px' },
+          { name: 'پاک‌سازی کامل DOM و بازگشت font-size سایت هنگام خاموش کردن افزونه', passed: restoredFaDir === null && restoredActive === null && restoredFontSize === '14px' },
         ];
 
         return {
