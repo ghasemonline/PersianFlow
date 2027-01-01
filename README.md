@@ -14,10 +14,10 @@
 
 | بسته | مرورگر / کاربرد | حجم | لینک دانلود مستقیم | هش `SHA-256` |
 |---|---|---:|---|---|
-| `persianflow-chrome.zip` | **Google Chrome · Edge · Brave** (MV3 Service Worker) | 437.4 KB | [دانلود مستقیم Chrome ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-chrome.zip) | `0fb528c09387…024d1` |
-| `persianflow-firefox.xpi` | **Mozilla Firefox** (MV3 Event Page · امضانشده) | 437.5 KB | [دانلود مستقیم Firefox XPI](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.xpi) | `853afc83d726…bde4e` |
-| `persianflow-firefox.zip` | **Mozilla Firefox** (مناسب آپلود و امضا در AMO) | 437.5 KB | [دانلود مستقیم Firefox ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.zip) | `853afc83d726…bde4e` |
-| `persianflow-source.zip` | **سورس کامل پروژه افزونه** | 472.4 KB | [دانلود مستقیم سورس کامل](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-source.zip) | `f1d2a264fe82…e8e45` |
+| `persianflow-chrome.zip` | **Google Chrome · Edge · Brave** (MV3 Service Worker) | 437.4 KB | [دانلود مستقیم Chrome ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-chrome.zip) | `7f2bf1e06ac3…05230` |
+| `persianflow-firefox.xpi` | **Mozilla Firefox** (MV3 Event Page · امضانشده) | 437.5 KB | [دانلود مستقیم Firefox XPI](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.xpi) | `12dc639042e1…9e146` |
+| `persianflow-firefox.zip` | **Mozilla Firefox** (مناسب آپلود و امضا در AMO) | 437.5 KB | [دانلود مستقیم Firefox ZIP](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-firefox.zip) | `12dc639042e1…9e146` |
+| `persianflow-source.zip` | **سورس کامل پروژه افزونه** | 472.7 KB | [دانلود مستقیم سورس کامل](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/persianflow-source.zip) | `262d22150a5a…8dae9` |
 | `browser-test-report.json` | **گزارش JSON تست‌های واقعی** | — | [دانلود گزارش تست](https://raw.githubusercontent.com/ghasemonline/PersianFlow/main/public/downloads/browser-test-report.json) | — |
 
 ---

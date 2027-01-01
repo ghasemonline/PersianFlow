@@ -1,16 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "PersianFlow — بهبوددهنده نمایش فارسی در ابزارهای هوش مصنوعی",
+  "name": "PersianFlow — نمایش فارسی هوش مصنوعی",
   "short_name": "PersianFlow",
   "version": "1.0.0",
-  "description": "اصلاح هوشمند راست‌به‌چپ (RTL/BiDi)، اعمال فونت Vazirmatn، بهبود کادر ورودی و حفظ کد و فرمول در ChatGPT، Google AI Studio، DeepSeek و ابزارهای مشابه.",
+  "description": "اصلاح هوشمند راست‌به‌چپ، فونت Vazirmatn، کادر ورودی و حفظ کد/فرمول در ChatGPT، AI Studio، DeepSeek و ابزارهای هوش مصنوعی.",
   "browser_specific_settings": {
     "gecko": {
       "id": "persianflow@persianflow.local",
-      "strict_min_version": "121.0",
+      "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "icons": {
