@@ -76,15 +76,23 @@
     settings = SettingsManager.migrateAndValidate(data[SettingsManager.STORAGE_KEY]);
 
     const tab = await BrowserAPI.queryActiveTab();
-    if (tab && tab.url) {
+    if (tab) {
       activeTabId = tab.id;
-      try {
-        const parsed = new URL(tab.url);
-        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-          currentHost = SiteManager.normalizeHost(parsed.hostname);
+      if (tab.url) {
+        try {
+          const parsed = new URL(tab.url);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            currentHost = SiteManager.normalizeHost(parsed.hostname);
+          }
+        } catch (_err) {
+          currentHost = '';
         }
-      } catch (_err) {
-        currentHost = '';
+      }
+      if (!currentHost && typeof activeTabId === 'number') {
+        const ping = await BrowserAPI.sendMessageToTab(activeTabId, { type: 'PF_PING' });
+        if (ping && ping.hostname) {
+          currentHost = SiteManager.normalizeHost(ping.hostname);
+        }
       }
     }
 

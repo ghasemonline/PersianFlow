@@ -29,7 +29,7 @@ export function DownloadsView({ manifest, report, onNavigateTab }: DownloadsView
       subtitle: 'سازگار با Chrome، Microsoft Edge و Brave',
       filename: 'persianflow-chrome.zip',
       href: '/downloads/persianflow-chrome.zip',
-      meta: 'Manifest V3 · Service Worker · مجوز فقط storage',
+      meta: 'Manifest V3 · Service Worker · مجوز storage و activeTab',
       entry: manifest?.artifacts.chromeZip,
       primary: true,
     },
@@ -150,7 +150,7 @@ export function DownloadsView({ manifest, report, onNavigateTab }: DownloadsView
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">مجوزهای مرورگر</div>
                 <div className="text-sm font-semibold font-mono text-slate-900 dark:text-slate-100 mt-1" dir="ltr">
-                  storage
+                  storage, activeTab
                 </div>
               </div>
               <div>

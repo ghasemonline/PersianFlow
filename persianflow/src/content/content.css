@@ -5,8 +5,16 @@
 
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-msg="1"],
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"],
-html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] {
-  font-family: var(--pf-font-family, "PF Vazirmatn", Tahoma, Arial, sans-serif);
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"],
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] p,
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"] div,
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input="1"]::placeholder {
+  font-family: var(--pf-font-family, "PF Vazirmatn", Tahoma, Arial, sans-serif) !important;
+}
+
+html[data-pf-active="true"][data-pf-font="on"] [data-pf-input-dir="rtl"] {
+  font-size: var(--pf-font-size, 15px);
+  line-height: var(--pf-line-height, 1.8);
 }
 
 html[data-pf-active="true"][data-pf-font="on"] [data-pf-block="1"][data-pf-dir="rtl"],
@@ -36,15 +44,17 @@ html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-dir="ltr"] {
   unicode-bidi: plaintext;
 }
 
-html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="rtl"] {
-  direction: rtl;
-  text-align: right;
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="rtl"],
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="rtl"] p {
+  direction: rtl !important;
+  text-align: right !important;
   unicode-bidi: plaintext;
 }
 
-html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="ltr"] {
-  direction: ltr;
-  text-align: left;
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="ltr"],
+html[data-pf-active="true"][data-pf-rtl="on"] [data-pf-input-dir="ltr"] p {
+  direction: ltr !important;
+  text-align: left !important;
   unicode-bidi: plaintext;
 }
 

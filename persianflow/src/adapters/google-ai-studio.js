@@ -24,7 +24,13 @@
     inputs: [
       'ms-prompt-input-wrapper textarea',
       'ms-autosize-textarea textarea',
+      'ms-system-instructions textarea',
+      'textarea.cdk-textarea-autosize',
+      'textarea.textarea',
+      '.prompt-input-container textarea',
+      '[data-test-id="prompt-textarea"]',
       'textarea[aria-label]',
+      'textarea',
       '[contenteditable="true"]',
     ],
     exclude: [

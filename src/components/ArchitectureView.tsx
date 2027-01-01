@@ -5,7 +5,8 @@ export function ArchitectureView() {
   "background": {
     "service_worker": "browser/background.js"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [ ... ],
   "content_scripts": [ ... ]
 }`;
 
@@ -28,7 +29,7 @@ export function ArchitectureView() {
       "browser/background.js"
     ]
   },
-  "permissions": ["storage"]
+  "permissions": ["storage", "activeTab"]
 }`;
 
   const layers = [

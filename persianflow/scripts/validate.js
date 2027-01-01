@@ -25,8 +25,13 @@ function validateTarget(target) {
 
   const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (m.manifest_version !== 3) fail(`${target}: manifest_version must be 3`);
-  if (!Array.isArray(m.permissions) || m.permissions.length !== 1 || m.permissions[0] !== 'storage') {
-    fail(`${target}: permissions must be minimal (only "storage")`);
+  const allowedPerms = new Set(['storage', 'activeTab']);
+  if (
+    !Array.isArray(m.permissions) ||
+    !m.permissions.includes('storage') ||
+    !m.permissions.every((p) => allowedPerms.has(p))
+  ) {
+    fail(`${target}: permissions must be minimal (subset of "storage", "activeTab")`);
   }
 
   if (target === 'chrome') {

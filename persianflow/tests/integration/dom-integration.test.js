@@ -127,8 +127,42 @@ test('Input handler detects live Persian/English direction in textarea & content
   ce.dispatchEvent(new Event('input'));
   assert.equal(ce.getAttribute('dir'), 'rtl');
 
+  // Dynamically mounted textarea (like DeepSeek/React chat switch) handled by delegated listener
+  const dynamicTa = document.createElement('textarea');
+  document.body.appendChild(dynamicTa);
+  dynamicTa.value = 'تایپ فارسی در کادر ورودی داینامیک DeepSeek';
+  dynamicTa.dispatchEvent(new Event('input', { bubbles: true }));
+  assert.equal(dynamicTa.getAttribute('dir'), 'rtl');
+  assert.equal(dynamicTa.getAttribute('data-pf-input'), '1');
+
+  // Nested paragraph inside contenteditable (like ChatGPT ProseMirror)
+  const nestedCe = document.createElement('div');
+  nestedCe.setAttribute('contenteditable', 'true');
+  const innerP = document.createElement('p');
+  innerP.textContent = 'سلام در ویرایشگر چندخطی ChatGPT';
+  nestedCe.appendChild(innerP);
+  document.body.appendChild(nestedCe);
+  innerP.dispatchEvent(new Event('input', { bubbles: true }));
+  assert.equal(nestedCe.getAttribute('dir'), 'rtl');
+  assert.equal(innerP.getAttribute('dir'), 'rtl');
+
+  // Open Shadow DOM textarea (like Web Component prompt editors in AI Studio / Gemini)
+  const host = document.createElement('div');
+  const shadow = host.attachShadow({ mode: 'open' });
+  const shadowTa = document.createElement('textarea');
+  shadowTa.value = 'تست تایپ فارسی درون Shadow DOM';
+  shadow.appendChild(shadowTa);
+  document.body.appendChild(host);
+  inputHandler.scanInputs(document, adapter, () => settings);
+  assert.equal(shadowTa.getAttribute('dir'), 'rtl');
+  assert.equal(shadowTa.style.direction, 'rtl');
+  assert.equal(shadowTa.getAttribute('data-pf-shadow-input'), '1');
+
   inputHandler.restoreAll();
   assert.equal(textarea.getAttribute('data-pf-input'), null);
+  assert.equal(dynamicTa.getAttribute('data-pf-input'), null);
+  assert.equal(shadowTa.getAttribute('data-pf-shadow-input'), null);
+  assert.equal(shadowTa.style.direction, '');
 });
 
 test('MutationObserver handles streaming chunks incrementally without losing direction lock', async () => {

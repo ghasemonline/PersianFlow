@@ -47,10 +47,7 @@
     processor.processSubtree(document, adapter, effectiveSettings);
     inputHandler.scanInputs(document, adapter, () => effectiveSettings);
 
-    const observerRoot =
-      (adapter && adapter.selectors && document.querySelector(adapter.selectors.observerRoot)) ||
-      document.body ||
-      document.documentElement;
+    const observerRoot = document.body || document.documentElement;
     observer.start(observerRoot);
   }
 
